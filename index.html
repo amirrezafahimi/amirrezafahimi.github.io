@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmirReza Fahimi - Senior Software Engineer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">
+                <span class="logo-text">AF.</span>
+            </div>
+            <div class="nav-links">
+                <a href="#impact">Impact</a>
+                <a href="#case-study">Architecture</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="badge-icon">⚡</span>
+                <span class="badge-text">Senior Software Engineer</span>
+            </div>
+            <h1 class="hero-title">
+                Architecting<br>
+                <span class="gradient-text">High-Impact Systems</span>
+            </h1>
+            <p class="hero-subtitle">
+                I design the financial backbone for driver incentives and payouts at Snapp.
+                Specializing in distributed systems that drive user engagement, automate complex payments,
+                and prevent fraud at scale.
+            </p>
+            <div class="hero-cta">
+                <a href="mailto:amirrezafahimi98@gmail.com" class="btn btn-primary">Get in Touch</a>
+                <a href="https://linkedin.com/in/homayounrad" class="btn btn-outline">
+                    LinkedIn Profile
+                    <svg class="arrow-icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
+                        <path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Business Impact Grid -->
+    <section id="impact" class="section stats-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Business Impact</h2>
+                <p class="section-subtitle">Delivering measurable value through engineering excellence.</p>
+            </div>
+            <div class="bento-grid">
+                <div class="card stat-card">
+                    <div class="stat-value">$2M+</div>
+                    <div class="stat-label">Fraud Prevented</div>
+                    <div class="stat-desc">Annual savings via automated ETL pipelines blocking bad actors.</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">218%</div>
+                    <div class="stat-label">CTR Growth</div>
+                    <div class="stat-desc">Doubled driver engagement with 'Red Dot' notification architecture.</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">98%</div>
+                    <div class="stat-label">Error Reduction</div>
+                    <div class="stat-desc">Eliminated manual errors in payment processing & reconciliation.</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">+50%</div>
+                    <div class="stat-label">Driver Acceptance</div>
+                    <div class="stat-desc">Boosted by re-architecting real-time incentive tracking logic.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDY SECTION -->
+    <section id="case-study" class="section case-study-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Deep Dive: Driver Incentive Engine</h2>
+                <p class="section-subtitle">A distributed system serving 450K+ drivers with real-time reward processing.</p>
+            </div>
+
+            <div class="case-study-grid">
+                <!-- Left Column: The Story -->
+                <div class="case-content">
+                    <div class="case-block">
+                        <h3>The Challenge</h3>
+                        <p>Processing millions of ride events daily to calculate complex, multi-tiered incentives (hierarchical, target-based, commission exemptions) in real-time, while ensuring 100% payment accuracy and preventing fraud.</p>
+                    </div>
+
+                    <div class="case-block">
+                        <h3>The Solution</h3>
+                        <p>I architected an <strong>Event-Driven System</strong> using Go and NATS JetStream to decouple synchronous API workloads from heavy backend processing.</p>
+                        <ul class="case-list">
+                            <li><strong>Rule Engine (IDSL):</strong> Implemented a Domain Specific Language to dynamically evaluate complex criteria (e.g., "Complete 10 rides in District A between 5-9 PM").</li>
+                            <li><strong>Data Consistency:</strong> Utilized a transactional "State & Action" model. Every matched rule creates a state snapshot and corresponding financial actions, ensuring auditability.</li>
+                            <li><strong>High Availability:</strong> Split read/write workloads across PostgreSQL replicas and implemented HAProxy load balancing.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual/Tech Stack -->
+                <div class="case-visual">
+                    <div class="architecture-diagram">
+                        <div class="arch-row">
+                            <div class="arch-box client">Clients (Mobile/Web)</div>
+                        </div>
+                        <div class="arch-arrow">↓ HTTP/gRPC</div>
+                        <div class="arch-row">
+                            <div class="arch-box gateway">API Gateway</div>
+                        </div>
+                        <div class="arch-arrow">↓ Events</div>
+                        <div class="arch-row">
+                            <div class="arch-box broker">NATS JetStream</div>
+                        </div>
+                        <div class="arch-split">
+                            <div class="arch-col">
+                                <div class="arch-arrow">↓</div>
+                                <div class="arch-box worker">Rule Engine Workers</div>
+                                <div class="arch-label">Real-time Evaluation</div>
+                            </div>
+                            <div class="arch-col">
+                                <div class="arch-arrow">↓</div>
+                                <div class="arch-box worker">Payment Processors</div>
+                                <div class="arch-label">Async Reconciliation</div>
+                            </div>
+                        </div>
+                        <div class="arch-row mt-4">
+                            <div class="arch-box db">PostgreSQL Cluster (RW Split)</div>
+                            <div class="arch-box cache">Redis Cluster</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-tags">
+                        <span class="tech-tag">Go</span>
+                        <span class="tech-tag">NATS JetStream</span>
+                        <span class="tech-tag">PostgreSQL 17</span>
+                        <span class="tech-tag">Redis Cluster</span>
+                        <span class="tech-tag">Asynq</span>
+                        <span class="tech-tag">IDSL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Professional Experience</h2>
+            </div>
+            
+            <div class="experience-card main-card">
+                <div class="card-header">
+                    <div class="role-info">
+                        <h3>Software Engineer</h3>
+                        <div class="company-tag">
+                            <span class="company-logo">S</span>
+                            Snapp!
+                        </div>
+                    </div>
+                    <span class="date-badge">Jan 2021 - Present</span>
+                </div>
+                
+                <div class="achievements-list">
+                    <!-- Core Achievement: Incentives & Payouts -->
+                    <div class="achievement-row">
+                        <div class="check-icon">
+                            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>
+                        </div>
+                        <p><strong>Incentivization & Payouts Ownership:</strong> Partnered with business teams to design and scale the entire incentive workflow. Translated complex business logic into reliable microservices that serve 450K+ drivers daily.</p>
+                    </div>
+
+                    <!-- Core Achievement: Real-time Processing -->
+                    <div class="achievement-row">
+                        <div class="check-icon">
+                            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>
+                        </div>
+                        <p><strong>Real-Time Reward Distribution:</strong> Architected event-driven pipelines (NATS JetStream) to validate eligibility and distribute rewards instantly, decoupling these heavy workloads from synchronous user APIs.</p>
+                    </div>
+
+                    <!-- Core Achievement: Payment Automation -->
+                    <div class="achievement-row">
+                        <div class="check-icon">
+                            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>
+                        </div>
+                        <p><strong>Automated Financial Reconciliation:</strong> Built a payment processing system (Flask + Pandas) that automates reconciliation, virtually eliminating manual errors and ensuring timely driver payouts.</p>
+                    </div>
+
+                    <!-- Core Achievement: Analytics Platform -->
+                    <div class="achievement-row">
+                        <div class="check-icon">
+                            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>
+                        </div>
+                        <p><strong>Business Intelligence Infrastructure:</strong> Architected 'Ganje Analytics' to process 270M+ daily events, providing the business with critical real-time insights into driver behavior and campaign performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terminal/Code Section for Skills -->
+    <section id="skills" class="section code-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Technical Stack</h2>
+                <p class="section-subtitle">The technology behind the business solutions.</p>
+            </div>
+            
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="terminal-title">stack.json</div>
+                </div>
+                <div class="terminal-body">
+                    <div class="code-line"><span class="key">"languages"</span>: [<span class="string">"Go"</span>, <span class="string">"Python"</span>, <span class="string">"SQL"</span>],</div>
+                    <div class="code-line"><span class="key">"core_systems"</span>: [</div>
+                    <div class="code-line indent">    <span class="string">"Distributed Systems Design"</span>,</div>
+                    <div class="code-line indent">    <span class="string">"Real-time Event Processing"</span>,</div>
+                    <div class="code-line indent">    <span class="string">"High-Volume Payment Gateways"</span></div>
+                    <div class="code-line">],</div>
+                    <div class="code-line"><span class="key">"data_infra"</span>: [<span class="string">"PostgreSQL"</span>, <span class="string">"Redis"</span>, <span class="string">"TimescaleDB"</span>],</div>
+                    <div class="code-line"><span class="key">"tools"</span>: [<span class="string">"Kubernetes"</span>, <span class="string">"NATS JetStream"</span>, <span class="string">"Prometheus"</span>]</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Education</h4>
+                    <p class="edu-degree">B.Sc. in Computer Science</p>
+                    <p class="edu-school">Islamic Azad University</p>
+                    <p class="edu-year">2016 - 2020</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="mailto:amirrezafahimi98@gmail.com">amirrezafahimi98@gmail.com</a>
+                        <a href="https://linkedin.com/in/homayounrad">LinkedIn Profile</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AmirReza Fahimi.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
