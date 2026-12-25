@@ -1,0 +1,136 @@
+/* Apple devices use their own system font. Inter loads only where that is missing. */
+@font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* Colors come from the sea photo: sunset sky, deep water, navy. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --cell: #f3f5f7; --label: #14202b; --label-2: #4d5a66; --separator: #d5dbe0;
+  --accent: #1f5a87; --accent-fill: #1f5a87; --quiet: #9aa7b2;
+  --sky: #eacdb8; --navy: #14283a;
+  --glass: rgb(255 255 255 / .78);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1218; --cell: #16202a; --label: #f0f4f7; --label-2: #a9b5bf; --separator: #2c3945;
+    --accent: #8cc1e6; --accent-fill: #2a6a9a; --quiet: #5d6b78;
+    --sky: #d5bba7; --navy: #14283a;
+    --glass: rgb(11 18 24 / .78);
+  }
+}
+@media (prefers-contrast: more) { :root { --label-2: var(--label); --separator: currentColor; } }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--label); font: 1.0625rem/1.5 -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", sans-serif; overflow-wrap: break-word; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { letter-spacing: -.022em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08; font-weight: 700; }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 3; padding: .75rem 1rem; background: var(--bg); }
+.skip:focus { top: .5rem; }
+.print-only { display: none; }
+
+/* Navigation is the only glass on the page */
+.bar { position: sticky; top: 0; z-index: 2; background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
+.bar nav, main > section { width: min(100% - 2.5rem, 67.5rem); margin-inline: auto; }
+.bar nav { display: flex; gap: .25rem; }
+.bar a { display: flex; align-items: center; min-height: 3rem; padding-inline: .625rem; color: var(--label); font-size: .9375rem; text-decoration: none; }
+.bar a:hover { color: var(--accent); }
+.bar .name { margin-right: auto; padding-left: 0; font-weight: 600; }
+@media (prefers-reduced-transparency: reduce) { .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+main > section { margin-top: clamp(5rem, 11vw, 9rem); }
+main > .panel { width: min(100% - 1.5rem, 77.5rem); border-radius: 1.75rem; overflow: clip; }
+
+/* The name sits in the sky of the photo */
+main > .hero { margin-top: .25rem; background: var(--sky); color: #14202b; text-align: center; }
+.intro { position: relative; z-index: 1; display: grid; justify-items: center; gap: .6rem; padding: clamp(1.5rem, 4vh, 3.75rem) 1.25rem 0; }
+.intro p { max-width: 42rem; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6.4vw, 4.5rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
+.intro .title { font-weight: 600; }
+.intro .role { font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+/* Fixed shape, so the face is never cropped by the window size */
+.hero img { display: block; margin-top: -5.5%; width: 100%; height: auto; aspect-ratio: 2200 / 1025; object-fit: cover; object-position: 65% 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); }
+@media (prefers-color-scheme: dark) { .hero img { filter: brightness(.91); } }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem .75rem; margin-top: .5rem; }
+.button, .plain { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.button { padding-inline: 1.375rem; border-radius: 99rem; background: var(--cell); transition: transform .15s, opacity .15s; }
+.button.primary { background: var(--accent-fill); color: #fff; }
+.button:hover { opacity: .88; }
+.button:active { transform: scale(.97); }
+.plain { padding-inline: .5rem; }
+.plain:hover { text-decoration: underline; }
+.hero a { color: #1a4a70; }
+.hero .button { background: #fff; }
+.hero .button.primary { background: #14283a; color: #fff; }
+.hero :focus-visible { outline-color: #14283a; }
+
+/* One average minute */
+main > .minute { margin-top: .75rem; padding: clamp(3.5rem, 10vw, 8rem) clamp(1.5rem, 9vw, 8rem); background: var(--navy); color: #fff; }
+.minute p { font-size: clamp(1.75rem, 4.6vw, 3.5rem); line-height: 1.18; font-weight: 600; letter-spacing: -.025em; }
+.minute b { font-weight: inherit; color: #fce1d0; }
+.minute small { display: block; max-width: 40rem; margin-top: 2rem; font-size: .9375rem; color: #b9c7d3; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+.card { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; border-radius: 1.75rem; background: var(--cell); }
+.card h3 { font-size: 1.625rem; line-height: 1.18; }
+.card dl, .card figure { margin-top: auto; padding-top: .5rem; }
+.card dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: .625rem; border-top: 1px solid var(--separator); }
+dd { margin: 0; }
+.card dt { flex: none; }
+.card dt, .tech, figcaption, .sub { color: var(--label-2); }
+.card dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.tech, figcaption { font-size: .9375rem; }
+.row { display: grid; grid-template-columns: 1fr auto; margin-top: .75rem; }
+.row b { font-weight: 600; }
+.row i { grid-column: 1 / -1; height: .75rem; margin-top: .25rem; border-radius: 99rem; background: var(--accent-fill); }
+.control i { background: var(--quiet); }
+
+.sub { margin-top: .75rem; font-size: 1.25rem; line-height: 1.4; }
+.list { margin-top: 2rem; padding-inline: 1.5rem; border-radius: 1.75rem; background: var(--cell); }
+.list div { display: grid; grid-template-columns: 14rem 1fr; gap: .125rem 2rem; padding-block: 1rem; }
+.list div + div { border-top: 1px solid var(--separator); }
+.list dt { font-weight: 600; }
+
+#contact { padding-bottom: clamp(5rem, 11vw, 9rem); text-align: center; }
+#contact .actions { margin-top: 1.75rem; }
+#contact .button:not(.primary) { color: var(--accent); }
+
+@media screen and (max-width: 47rem) {
+  .grid, .list div { grid-template-columns: 1fr; }
+  .card { padding: 1.5rem; }
+  .hero img { aspect-ratio: 5 / 4; }
+  .hero .plain { padding-inline: .875rem; }
+}
+
+/* Cards settle into place as they scroll in. Browsers without support show them at rest. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .card, .list, .minute p { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes settle { from { translate: 0 2.5rem; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+
+@media print {
+  @page { size: A4; margin: 11mm 14mm; }
+  :root { color-scheme: light; --bg: #fff; --cell: #fff; --label: #000; --label-2: #333; --separator: #bbb; }
+  html { font-size: 8.4pt; }
+  body { line-height: 1.38; }
+  .bar, .skip, .hero img, .actions, .minute, #contact, figure i { display: none !important; }
+  main > section, main > .panel { width: auto; margin-top: 11pt; border-radius: 0; }
+  main > .hero { margin: 0; background: none; color: #000; text-align: left; }
+  .intro { justify-items: start; gap: 2pt; padding: 0; }
+  .intro p { max-width: none; }
+  .print-only { display: block; }
+  h1 { font-size: 21pt; } h2 { font-size: 13pt; } .card h3 { font-size: 10pt; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 10pt 18pt; margin-top: 5pt; }
+  .card { gap: 3pt; padding: 0; break-inside: avoid; }
+  .card dl div { padding-block: 1.5pt; }
+  .row { margin-top: 1pt; }
+  .sub { margin-top: 1pt; font-size: 9pt; }
+  .list { margin-top: 4pt; padding: 0; }
+  .list div { grid-template-columns: 110pt 1fr; padding-block: 2pt; }
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AmirReza Fahimi, Senior Software Engineer</title>
+  <meta name="description" content="Senior Software Engineer: Go, Python, distributed systems. Five years at Snapp!. Relocating to Europe, needs employer visa sponsorship.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="AmirReza Fahimi, Senior Software Engineer">
+  <meta property="og:description" content="Go, Python, distributed systems. Relocating to Europe, needs employer visa sponsorship.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fce1d0'/%3E%3Cpath d='M0 18h32v6a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z' fill='%231f5a87'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="motion.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <nav aria-label="Main">
+      <a class="name" href="#top">AmirReza Fahimi</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero panel">
+      <div class="intro">
+        <p class="title">Senior Software Engineer. Go, Python, distributed systems.</p>
+        <h1>AmirReza Fahimi</h1>
+        <p class="role">450,000 drivers. Millions of rides a day.<br>I build the backends that keep up.</p>
+        <p>At Snapp!, Iran’s largest ride-hailing platform, my systems reward drivers, stop fraud and answer in milliseconds. I’ve been on call for production for five years.</p>
+        <p><strong>Next stop: Europe. I need employer visa sponsorship.</strong> Based in Tehran.</p>
+        <p class="actions">
+          <a class="button primary" href="AMIR_REZA_FAHIMI.pdf" download>Download CV</a>
+          <a class="button" href="mailto:amirrezafahimi98@gmail.com">Email Me</a>
+          <a class="plain" href="https://www.linkedin.com/in/homayounrad">LinkedIn</a>
+          <a class="plain" href="https://github.com/amirrezafahimi">GitHub</a>
+        </p>
+        <p class="print-only">amirrezafahimi98@gmail.com, linkedin.com/in/homayounrad, github.com/amirrezafahimi</p>
+      </div>
+      <img src="photos/sea.jpg" width="2200" height="1025" alt="AmirReza Fahimi standing by the sea at sunset">
+    </section>
+
+    <section class="minute panel" aria-label="An average minute in production">
+      <p data-light>In an average minute at Snapp!, the systems I work on take in <b>187,500 events</b>, answer <b>5,000 API requests</b>, run <b>149,000 Redis commands</b> and settle <b>15 wallet deposits</b> with <b>zero mismatches</b>.</p>
+      <small>Averages, worked out from production totals: 270M+ events, 7.2M+ requests and about 21K deposits a day, and 1.5B Redis commands in 7 days.</small>
+    </section>
+
+    <section id="work">
+      <h2>Built for rush hour.</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>270 million events a day. Answers faster than a blink.</h3>
+          <p>Ganje Analytics never gets a quiet day, and it still answers in under 50 ms at p95. I co-engineered it in Go and TimescaleDB, and we retired the old cron jobs along the way.</p>
+          <dl>
+            <div><dt>API requests a day</dt><dd>7.2M+</dd></div>
+            <div><dt>API latency, p95</dt><dd>&lt; 50 ms</dd></div>
+            <div><dt>Data kept</dt><dd>3 days live, 3 months cold, 14 months monthly</dd></div>
+          </dl>
+          <p class="tech">Go, TimescaleDB</p>
+        </article>
+
+        <article class="card">
+          <h3>One red dot. Nearly twice the engagement.</h3>
+          <p>I built the services that decide who gets the “Red Dot” notification and deliver it in real time, right through the morning login rush. I also rebuilt incentives to track every driver’s acceptance rate live. The strategy that made possible raised acceptance by 50%.</p>
+          <figure>
+            <figcaption>Driver engagement, Red Dot against a control group</figcaption>
+            <div class="row"><span>Red Dot</span><b>218%</b><i style="width:100%"></i></div>
+            <div class="row control"><span>Control</span><b>113%</b><i style="width:51.8%"></i></div>
+          </figure>
+          <p class="tech">Go, Python, NATS JetStream, Redis</p>
+        </article>
+
+        <article class="card">
+          <h3>$2 million a year that fraudsters don’t get.</h3>
+          <p>Flagged accounts are now blocked before the money leaves. I built that pipeline with the fraud team. I also replaced an aging Flask and Pandas payout tool with a Go service where every deposit adds up.</p>
+          <dl>
+            <div><dt>Wallet deposits a day</dt><dd>~21K</dd></div>
+            <div><dt>Average time per charge</dt><dd>~15 ms</dd></div>
+            <div><dt>Integrity mismatches</dt><dd>0</dd></div>
+          </dl>
+          <p class="tech">Go, RabbitMQ, Gocron, Kubernetes</p>
+        </article>
+
+        <article class="card">
+          <h3>1.5 billion Redis commands in a week. Not one eviction.</h3>
+          <p>The Redis Cluster I own stays calm at peak: 3 primaries, 3 replicas and no key evicted. I also took PostgreSQL up four major versions and spread its reads across 3 replicas.</p>
+          <dl>
+            <div><dt>Redis GET, p99</dt><dd>&lt; 25 µs</dd></div>
+            <div><dt>Redis hit rate</dt><dd>95.5%</dd></div>
+            <div><dt>PostgreSQL</dt><dd>13 to 17</dd></div>
+          </dl>
+          <p class="tech">Redis Cluster, PostgreSQL, HAProxy, Prometheus, Grafana</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Five years on call. Still picking up.</h2>
+      <p class="sub">Senior Software Engineer at Snapp!, January 2021 to present, Tehran</p>
+      <dl class="list">
+        <div><dt>On call</dt><dd>Every incident got a postmortem, and I wrote it.</dd></div>
+        <div><dt>Mentoring</dt><dd>I’ve onboarded and mentored 4 backend engineers.</dd></div>
+        <div><dt>Playbooks</dt><dd>3 teams now tune Redis and PostgreSQL with guides I wrote.</dd></div>
+        <div><dt>Recognition</dt><dd>Snapp!’s engineering directors recognized my technical and business contributions.</dd></div>
+      </dl>
+    </section>
+
+    <section id="skills">
+      <h2>What I work with.</h2>
+      <dl class="list">
+        <div><dt>Languages</dt><dd>Go (primary), Python, SQL</dd></div>
+        <div><dt>Backend</dt><dd>gRPC, Protobuf, REST, FastAPI, Django, microservices, event-driven architecture</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, TimescaleDB, Redis (Cluster and Sentinel), ClickHouse, MongoDB</dd></div>
+        <div><dt>Messaging and jobs</dt><dd>NATS JetStream, RabbitMQ, Asynq, Celery, Gocron</dd></div>
+        <div><dt>Infrastructure</dt><dd>Kubernetes (OKD4/OpenShift), Docker, Helm, ArgoCD, GitLab CI/CD, Nginx, HAProxy</dd></div>
+        <div><dt>Observability and testing</dt><dd>Prometheus, Grafana, OpenTelemetry, Jaeger, Pyroscope, K6</dd></div>
+        <div><dt>Education</dt><dd>B.Sc. Computer Science, Islamic Azad University, Central Tehran Branch, 2016 to 2020</dd></div>
+        <div><dt>Spoken languages</dt><dd>English (C1), French (B2), Persian (native)</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <h2>Got a system that has to keep up?</h2>
+      <p class="sub">I’m looking for a senior backend role in Europe. Write to me at <a href="mailto:amirrezafahimi98@gmail.com">amirrezafahimi98@gmail.com</a></p>
+      <p class="actions">
+        <a class="button primary" href="mailto:amirrezafahimi98@gmail.com">Email Me</a>
+        <a class="button" href="AMIR_REZA_FAHIMI.pdf" download>Download CV</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
